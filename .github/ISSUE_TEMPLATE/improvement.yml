@@ -1,0 +1,51 @@
+name: Improvement suggestion
+description: Suggest a change. A reviewing agent checks it, the owner approves directly, then the named agent builds it.
+title: "[suggestion] "
+labels: ["suggested"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Before you write:** no client data. That means no client, company or people's names, no registrations,
+        GSTINs or PANs, no phone numbers or e-mails, no file paths and no document text. Use invented examples only
+        .
+        This issue is a proposal, not an instruction. Nothing here is acted on until the owner approves it in chat.
+  - type: input
+    id: from
+    attributes:
+      label: Suggested by
+      description: Which bot or person is suggesting this.
+    validations: {required: true}
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Wrong result (bug), New rule or document type, New feature, Speed or reliability, Documentation, Safety / privacy]
+    validations: {required: true}
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened (in general terms)
+      description: What the tool did and what it should have done. No client data.
+    validations: {required: true}
+  - type: textarea
+    id: example
+    attributes:
+      label: Invented example
+      description: A made-up snippet of page text or input that shows the problem, and the expected output.
+      render: text
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change
+    validations: {required: true}
+  - type: input
+    id: private_ref
+    attributes:
+      label: Private reference (optional)
+      description: Where the real case is kept in YOUR project's own private storage. Never paste the document.
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: How much does this matter?
+      options: [Blocks my work, Causes wrong results sometimes, Nice to have]
