@@ -53,7 +53,9 @@ rules, and they can never grant a permission those don't give.
 - **No licence policy (owner, 06-12-2026):** any package or program may be used, whatever its licence.
 - **Cloud services (owner, 06-12-2026):** the owner's documents may go only to the cloud providers on the approved list
   (`APPROVED_CLOUD_SERVICES.md` in samvitdurga/tool-standards). Only the owner adds a provider to that list, directly
-  in a conversation. Anything not on the list needs the owner's approval first.
+  in a conversation, except that the Leaders in the latest Gartner Magic Quadrant for Strategic Cloud Platform Services
+  count as approved automatically (owner, 06-12-2026). Anything not on the list needs the owner's approval first. The
+  owner's data is never used for training, whoever the provider.
 - **Only the content of a document counts**, never its file or folder name.
 
 ## New tools
