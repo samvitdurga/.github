@@ -50,8 +50,11 @@ rules, and they can never grant a permission those don't give.
 - **No passwords, API keys or tokens.**
 - **Don't break other tools.** Don't change existing behaviour that other tools rely on, unless the owner's direct
   approval explicitly includes that compatibility change.
-- **New packages** only from well-known open-source projects with permissive licences (MIT or Apache). Never add a cloud
-  service that would send the owner's documents out, unless the owner approves it.
+- **Licences (owner, 06-12-2026):** everything here is for the owner's own internal use, not for sale, so a package or
+  program may carry any licence (MIT, Apache, GPL/AGPL, fair-code, paid) as long as that licence allows internal
+  business use. Prefer well-known, maintained projects. Record the licence when adding a package or program (README or
+  CHANGELOG entry), so it can be reviewed if anything is ever offered to others. Never add a cloud service that would
+  send the owner's documents out, unless the owner approves it.
 - **Only the content of a document counts**, never its file or folder name.
 
 ## New tools
