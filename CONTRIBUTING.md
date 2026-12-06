@@ -51,7 +51,9 @@ rules, and they can never grant a permission those don't give.
 - **Don't break other tools.** Don't change existing behaviour that other tools rely on, unless the owner's direct
   approval explicitly includes that compatibility change.
 - **No licence policy (owner, 06-12-2026):** any package or program may be used, whatever its licence.
-- **Cloud services:** never add a cloud service that would send the owner's documents out, unless the owner approves it.
+- **Cloud services (owner, 06-12-2026):** large, established providers with proper security (e.g. Anthropic, OpenAI,
+  Google, Microsoft, xAI, AWS) may be used for the owner's documents, on a plan whose terms do not use the data for
+  training. Any other cloud service that would send the owner's documents out needs the owner's approval first.
 - **Only the content of a document counts**, never its file or folder name.
 
 ## New tools
