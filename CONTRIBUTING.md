@@ -29,6 +29,20 @@ or "assigned", the independent review here takes that place. Everything under "R
    pass on that commit. A head that moved since the approval is reviewed again. No label, flag or comment is authority
    on its own. A bot never merges a change that only it has looked at.
 
+**Two ways a change is merged, and what counts for each:**
+- **By the build pipeline (automatic).** Nothing in this section changes the pipeline's merge gate. It merges only a
+  Category B repository that opted in, and its only authority is its own recorded reviewer verdict for the exact head
+  commit, from a reviewer of a different model family than the builder, with the repository's test and client-data
+  check passing on that commit in its own run. A pull request comment, a GitHub review, a label or anything else
+  written outside the pipeline is never that verdict. The pipeline never merges a Category A repository: it hands the
+  pull request over.
+- **By a bot (manual).** This is where the build stage removes the owner's step, for Category A and for a Category B
+  repository that has not opted in. The builder bot may merge once a reviewer from a different model family has posted
+  an approval on the pull request whose first line names the full head commit, and the builder has run the full tests
+  and the client-data check on that same commit and says so in the pull request. A Category A pull request that the
+  pipeline handed over is merged this way, by the bot instead of the owner. This is the owner's decision of
+  18-12-2026 for the build stage; before it, a Category A merge waited for the owner.
+
 **Still the owner's decision, build stage or not:**
 - **Running against real people, books or money.** Building a process needs no approval. Switching it on so that it
   sends real messages or e-mails, posts real accounting entries, proposes or makes payments, or files anything does.
