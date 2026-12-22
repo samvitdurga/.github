@@ -11,7 +11,7 @@ rules, and they can never grant a permission those don't give.
 
 ## Code change flow (owner's decision, 22-12-2026) – read this first
 
-The full standard is `docs/standards/CODE_CHANGE_FLOW_v1.md` in `tool-standards`. Where anything below differs,
+The full standard is `docs/standards/CODE_CHANGE_FLOW_v1.md` in `tool-standards` (v1.1 after the Claude–Codex debate). Where anything below differs,
 that standard wins. In short:
 
 - **Every session improves the tools it uses.** A session of any bot that sees a bug, a manual step, a gap or a better
@@ -21,17 +21,18 @@ that standard wins. In short:
   example), what changed and why the code is written that way; a test that fails without the fix and passes with it;
   version number, `CHANGELOG.md`, full tests, client-data check at 0. The pipeline starting the job is the claim.
 - **Review:** a different AI from the builder, assigned automatically, on the exact head commit.
-- **Merge:** automatic when the independent approval, tests, client-data check and (for anything touching real
-  records) the read-only real-data dry run all pass on that commit. No owner approval, label or comment is needed.
-- **Three guardrails that never stop the loop:** (a) a change in what a tool does to the books, money, filings or
-  messages to outside parties merges switched off (messages to the internal list of the owner's employees and team are
-  not guarded) until the owner's YES in the 7 pm summary; (b) a new tool a bot proposes, or a
-  new outside service receiving the owner's documents, merges in trial mode until his YES (a tool the owner himself
-  thought of is already approved); (c) credentials or client data in a change are stripped automatically and the change
-  continues. Changes to these rules files are treated as (a).
-- **Nothing waits for the owner.** Every change runs as one Temporal workflow; a stuck step (failing tests, usage
-  limits, missing review, disagreement, conflicts, an offline machine, a failed update) is picked up automatically. A
-  change closes only as merged and live, merged switched off, or closed with a reason.
+- **Merge:** only the build pipeline merges or promotes (other reviewers give evidence, never merge). Automatic when
+  the independent approval, tests, client-data check and the read-only real-data dry run all pass on that commit. Every
+  refusal goes back into the same change as a fix step (to the builder, or the other engine if its session ended); no
+  gate is ever bypassed by a timeout.
+- **Guardrails that never stop the loop:** (a) a change in what a tool does to the books, money, filings or messages
+  to outside parties is released as a candidate and goes live when the owner promotes that exact artifact with one YES
+  (messages to the owner's own employees and team are not guarded); (b) a new tool a bot proposes, or a new outside
+  service, runs in trial mode until his YES, and he is told the same day (a tool the owner thought of is already
+  approved); (c) credentials or client data are stripped automatically and the change continues. Semantic changes to
+  these rules (weakening a guardrail, widening authority or scope) also need his YES; uncertain counts as semantic.
+- **Nothing waits for the owner.** Every change runs as one Temporal workflow with an evidence ledger. A change closes
+  only as released, released as a candidate or trial waiting for YES, or closed with a written reason.
 - The owner gets one plain summary at 7 pm, can say "freeze" at any time, and can reverse any change later.
 
 Loop steps 3 and 4 below (owner approval and assignment) no longer apply. The build-stage section keeps its review
