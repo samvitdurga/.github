@@ -145,8 +145,11 @@ The owner reviews afterwards from the pull requests and changelogs, and may reve
 - **No passwords, API keys or tokens.**
 - **Don't break other tools.** Don't change existing behaviour that other tools rely on, unless the owner's direct
   approval explicitly includes that compatibility change.
-- **New packages** only from well-known open-source projects with permissive licences (MIT or Apache). Never add a cloud
-  service that would send the owner's documents out, unless the owner approves it.
+- **No licence policy (owner, 06-12-2026):** a package or program is not rejected because of its licence. Normal
+  security, provenance, compatibility and deployment gates still apply.
+- **Cloud services:** the owner's documents may go only to providers in `APPROVED_CLOUD_SERVICES.md` in the private
+  tool-standards repository. A new outside service stays off until Samvit promotes it with YES under Tool Factory v1.1.
+  Approval is never inferred from a market list. Use only an account/plan where the owner's data is not used for training.
 - **Only the content of a document counts**, never its file or folder name.
 
 ## New tools
