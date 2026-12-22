@@ -15,30 +15,35 @@ The full standard is `docs/standards/CODE_CHANGE_FLOW_v1.md` in `tool-standards`
 that standard wins. In short:
 
 - **Every session improves the tools it uses.** A session of any bot that sees a bug, a manual step, a gap or a better
-  way fixes it in the same session (or hands it, with its context, to Claude or Codex in that session). It is not
-  queued with Tools Bot and does not wait for the owner.
+  way writes an intake packet (evidence, made-up reproduction, change key, guardrail class) and submits it to the build
+  pipeline in that session. The pipeline grants a per-component builder lease, the finding session first; two sessions
+  never build overlapping fixes. It is not queued with Tools Bot and does not wait for the owner.
 - **Build:** own branch and pull request; the pull request says where the issue came up, what went wrong (made-up
   example), what changed and why the code is written that way; a test that fails without the fix and passes with it;
-  version number, `CHANGELOG.md`, full tests, client-data check at 0. The pipeline starting the job is the claim.
+  version number, `CHANGELOG.md`, full tests, client-data check at 0. The builder lease is the claim.
 - **Review:** a different AI from the builder, assigned automatically, on the exact head commit.
 - **Merge:** only the build pipeline merges or promotes (other reviewers give evidence, never merge). Automatic when
   the independent approval, tests, client-data check and the read-only real-data dry run all pass on that commit. Every
-  refusal goes back into the same change as a fix step (to the builder, or the other engine if its session ended); no
-  gate is ever bypassed by a timeout.
+  refusal goes back into the same change as `FIX_REQUIRED` (to the builder, or the other engine if its session ended);
+  after repeated refusals a third engine diagnoses and produces a fix or a sharper test. No gate is ever bypassed. In
+  Category A, changes clearly outside guardrail (a) merge the same way; guarded or uncertain ones wait for promotion.
 - **Guardrails that never stop the loop:** (a) a change in what a tool does to the books, money, filings or messages
   to outside parties is released as a candidate and goes live when the owner promotes that exact artifact with one YES
   (messages to the owner's own employees and team are not guarded); (b) a new tool a bot proposes, or a new outside
   service, runs in trial mode until his YES, and he is told the same day (a tool the owner thought of is already
   approved); (c) credentials or client data are stripped automatically and the change continues. Semantic changes to
   these rules (weakening a guardrail, widening authority or scope) also need his YES; uncertain counts as semantic.
-- **Nothing waits for the owner.** Every change runs as one Temporal workflow with an evidence ledger. A change closes
-  only as released, released as a candidate or trial waiting for YES, or closed with a written reason.
+- **Nothing waits for the owner.** Every change runs as one Temporal workflow with an evidence ledger. A candidate
+  waits in `AWAITING_PROMOTION` (and missing evidence in `WAITING_FOR_EVIDENCE`) inside that workflow without
+  blocking anything; a change closes only as released or closed with a written reason.
 - The owner gets one plain summary at 7 pm, can say "freeze" at any time, and can reverse any change later.
 
-Loop steps 3 and 4 below (owner approval and assignment) no longer apply. The build-stage section keeps its review
-and merge evidence rules; where it says to hand a disagreement to the owner, a third engine decides instead.
+Loop steps 3 and 4 below (owner approval and assignment) no longer apply. The build-stage section below is the
+**manual practice until the prerequisites in section 12 of the standard are built**: until then, a bot may merge by
+hand only on the evidence it describes, and no gate is ever bypassed. When the build pipeline becomes the single merge
+and promotion authority, the manual route ends.
 
-## Build stage (owner's decision, 18-12-2026)
+## Build stage (owner's decision, 18-12-2026) – manual until the prerequisites are built
 The owner is the only user of these tools for now. Until the owner ends the build stage (planned for when the tools open
 to anyone else), **no per-change owner approval or assignment is needed to design, build, review or merge a change**, in
 Category A and Category B alike. Steps 3 and 4 of the loop below are read with this section: where they say "approved"
@@ -52,13 +57,15 @@ or "assigned", the independent review here takes that place. Everything under "R
    `CHANGELOG.md` entry as in step 4 of the loop.
 3. **Review.** A reviewer from a different model family than the builder reviews the exact head commit and records
    approve or request changes, naming that commit. The builder fixes and the reviewer looks again, at most three rounds.
-   Still open after that: a third engine decides, and both positions stay in the pull request so the owner can
-   overturn it later (code change flow, 22-12-2026).
+   Still open after that: a third engine diagnoses the disagreement and produces a fix or a sharper test; it never
+   bypasses a gate. Both positions stay in the pull request so the owner can overturn it later (code change flow,
+   22-12-2026).
 4. **Merge.** Only when the recorded approval names the exact head commit and the full tests and the client-data check
    pass on that commit. A head that moved since the approval is reviewed again. No label, flag or comment is authority
    on its own. A bot never merges a change that only it has looked at.
 
-**Two ways a change is merged, and what counts for each:**
+**Two ways a change is merged today, and what counts for each** (manual practice; the target is one authority, the
+build pipeline, for Category A and B, with exact-artifact promotion for guarded or uncertain changes):
 - **By the build pipeline (automatic).** Nothing in this section changes the pipeline's merge gate. It merges only a
   Category B repository that opted in, and its only authority is its own recorded reviewer verdict for the exact head
   commit, from a reviewer of a different model family than the builder, with the repository's test and client-data
@@ -73,8 +80,9 @@ or "assigned", the independent review here takes that place. Everything under "R
   18-12-2026 for the build stage; before it, a Category A merge waited for the owner.
 
 **Still the owner's decision, build stage or not:**
-- **Running against real people, books or money.** Building a process needs no approval. Switching it on so that it
-  sends real messages or e-mails, posts real accounting entries, proposes or makes payments, or files anything does.
+- **Running against real people, books or money.** Building a process needs no approval. Promoting it so that it
+  sends messages or e-mails to outside parties, posts real accounting entries, proposes or makes payments, or files
+  anything does (messages to the owner's own team are not guarded).
   Each process first runs in dry-run mode against real records; the owner sees that output once and switches it on.
 - Repository categories, creating a new repository, credentials, and any new cloud service that would receive the
   owner's documents.
