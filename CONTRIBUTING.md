@@ -24,7 +24,8 @@ that standard wins. In short:
 - **Merge:** automatic when the independent approval, tests, client-data check and (for anything touching real
   records) the read-only real-data dry run all pass on that commit. No owner approval, label or comment is needed.
 - **Three guardrails that never stop the loop:** (a) a change in what a tool does to the books, money, filings or
-  outgoing messages merges switched off until the owner's YES in the 7 pm summary; (b) a new tool a bot proposes, or a
+  messages to outside parties merges switched off (messages to the internal list of the owner's employees and team are
+  not guarded) until the owner's YES in the 7 pm summary; (b) a new tool a bot proposes, or a
   new outside service receiving the owner's documents, merges in trial mode until his YES (a tool the owner himself
   thought of is already approved); (c) credentials or client data in a change are stripped automatically and the change
   continues. Changes to these rules files are treated as (a).
