@@ -11,6 +11,10 @@ rules, and they can never grant a permission those don't give.
 
 ## The Tool Factory – code change flow (owner's decision, 22-12-2026) – read this first
 
+This section replaces "How fixes and changes to tools are made" (PR #5, merged earlier on 22-12-2026 from an
+intermediate draft that still required per-change owner approval); that draft is superseded by the Tool Factory
+standard v1.1.
+
 The owner calls this **the Tool Factory**. It has two parts: **Design** (the principles, learnings and ways of
 working every tool draws on, today in OneDrive System Design) and **Build** (how new tools are built and existing ones
 improve, below). Design feeds Build; lessons from each build go back to Design.
