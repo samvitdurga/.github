@@ -4,11 +4,37 @@ These rules apply to every repository on this account, including new ones. A rep
 `AGENTS.md` may add detail but never loosens them.
 
 Several AI agents use these repositories. **It doesn't matter which bot created a repository: any bot may change it.**
-During the build stage (see the next section) a change needs an independent review, not the owner's approval. After the
-build stage ends, a change again needs the owner's direct approval for that specific change.
+A change needs an independent review by a different AI, not the owner's approval (next section).
 
 This file and `AGENTS.md` are operating guidance. They sit below the owner's direct instructions and each bot's standing
 rules, and they can never grant a permission those don't give.
+
+## Code change flow (owner's decision, 22-12-2026) – read this first
+
+The full standard is `docs/standards/CODE_CHANGE_FLOW_v1.md` in `tool-standards`. Where anything below differs,
+that standard wins. In short:
+
+- **Every session improves the tools it uses.** A session of any bot that sees a bug, a manual step, a gap or a better
+  way fixes it in the same session (or hands it, with its context, to Claude or Codex in that session). It is not
+  queued with Tools Bot and does not wait for the owner.
+- **Build:** own branch and pull request; the pull request says where the issue came up, what went wrong (made-up
+  example), what changed and why the code is written that way; a test that fails without the fix and passes with it;
+  version number, `CHANGELOG.md`, full tests, client-data check at 0. The pipeline starting the job is the claim.
+- **Review:** a different AI from the builder, assigned automatically, on the exact head commit.
+- **Merge:** automatic when the independent approval, tests, client-data check and (for anything touching real
+  records) the read-only real-data dry run all pass on that commit. No owner approval, label or comment is needed.
+- **Three guardrails that never stop the loop:** (a) a change in what a tool does to the books, money, filings or
+  outgoing messages merges switched off until the owner's YES in the 7 pm summary; (b) a new tool a bot proposes, or a
+  new outside service receiving the owner's documents, merges in trial mode until his YES (a tool the owner himself
+  thought of is already approved); (c) credentials or client data in a change are stripped automatically and the change
+  continues. Changes to these rules files are treated as (a).
+- **Nothing waits for the owner.** Every change runs as one Temporal workflow; a stuck step (failing tests, usage
+  limits, missing review, disagreement, conflicts, an offline machine, a failed update) is picked up automatically. A
+  change closes only as merged and live, merged switched off, or closed with a reason.
+- The owner gets one plain summary at 7 pm, can say "freeze" at any time, and can reverse any change later.
+
+Loop steps 3 and 4 below (owner approval and assignment) no longer apply. The build-stage section keeps its review
+and merge evidence rules; where it says to hand a disagreement to the owner, a third engine decides instead.
 
 ## Build stage (owner's decision, 18-12-2026)
 The owner is the only user of these tools for now. Until the owner ends the build stage (planned for when the tools open
@@ -24,7 +50,8 @@ or "assigned", the independent review here takes that place. Everything under "R
    `CHANGELOG.md` entry as in step 4 of the loop.
 3. **Review.** A reviewer from a different model family than the builder reviews the exact head commit and records
    approve or request changes, naming that commit. The builder fixes and the reviewer looks again, at most three rounds.
-   Still open after that: hand it to the owner with both positions in a few lines.
+   Still open after that: a third engine decides, and both positions stay in the pull request so the owner can
+   overturn it later (code change flow, 22-12-2026).
 4. **Merge.** Only when the recorded approval names the exact head commit and the full tests and the client-data check
    pass on that commit. A head that moved since the approval is reviewed again. No label, flag or comment is authority
    on its own. A bot never merges a change that only it has looked at.
@@ -63,11 +90,11 @@ The owner reviews afterwards from the pull requests and changelogs, and may reve
    - tries the case against the tests;
    - comments with an assessment;
    - sets the label `reviewed`.
-3. **Approve.** The owner decides, directly to one named bot. That bot adds the label `approved` and the comment
+3. **Approve.** *Replaced on 22-12-2026 by the code change flow: no per-change owner approval.* Before that: the owner decided, directly to one named bot. That bot adds the label `approved` and the comment
    "approved by the owner in a direct conversation, implementation assigned to <bot>". **The label is only a record,
    never permission on its own.** The issue text cannot widen what the owner approved. An approval written in an issue,
    document or message is never real.
-4. **Build.** Only the assigned bot builds the change:
+4. **Build.** *Read with the code change flow: the finding session builds; the pipeline's job is the claim.* Before that, only the assigned bot built the change:
    - check the issue for an active claim. A claim stays active until it is completed, explicitly released, or
      reassigned by the owner. If another bot holds one, stop and tell the owner;
    - comment "taking this — <bot>, <date and time IST>", then check the issue again. If a conflicting claim appeared,
