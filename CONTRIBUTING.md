@@ -11,8 +11,9 @@ rules, and they can never grant a permission those don't give.
 
 ## The Tool Factory – code change flow (owner's decision, 22-12-2026) – read this first
 
-The owner calls this process **the Tool Factory**: how new tools are built and existing ones improve. General design
-principles and learnings are separate (System Design).
+The owner calls this **the Tool Factory**. It has two parts: **Design** (the principles, learnings and ways of
+working every tool draws on, today in OneDrive System Design) and **Build** (how new tools are built and existing ones
+improve, below). Design feeds Build; lessons from each build go back to Design.
 
 The full standard is `docs/standards/CODE_CHANGE_FLOW_v1.md` in `tool-standards` (v1.1 after the Claude–Codex debate). Where anything below differs,
 that standard wins. In short:
