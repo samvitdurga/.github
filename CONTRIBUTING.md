@@ -20,7 +20,8 @@ working every tool draws on, today in OneDrive System Design) and **Build** (how
 improve, below). Design feeds Build; lessons from each build go back to Design.
 
 The full standard is `docs/standards/CODE_CHANGE_FLOW_v1.md` in `tool-standards` (v1.1 after the Claude–Codex debate). Where anything below differs,
-that standard wins. In short:
+that standard wins. The private `tool-standards/APPROVED_CLOUD_SERVICES.md` is the single source of truth and audit
+record for which providers may receive the owner's documents. In short:
 
 - **Every session improves the tools it uses.** A session of any bot that sees a bug, a manual step, a gap or a better
   way writes an intake packet (evidence, made-up reproduction, change key, guardrail class) and submits it to the build
@@ -39,8 +40,10 @@ that standard wins. In short:
   to outside parties is released as a candidate and goes live when the owner promotes that exact artifact with one YES
   (messages to the owner's own employees and team are not guarded); (b) a new tool a bot proposes, or a new outside
   service, runs in trial mode until his YES, and he is told the same day (a tool the owner thought of is already
-  approved). Exception: a provider named a Leader in the latest Gartner Magic Quadrant for cloud platforms is
-  automatically approved under the owner's recorded rule; (c) credentials or client data are stripped automatically and the change continues. Semantic changes to
+  approved). The owner's direct decision of 06-12-2026, reaffirmed 22-12-2026, allows one exception: a provider named
+  a Leader in the latest Gartner Magic Quadrant for cloud platforms may be added to the approved-services register
+  without a separate per-service YES, after the report edition is recorded there; (c) credentials or client data are
+  stripped automatically and the change continues. Semantic changes to
   these rules (weakening a guardrail, widening authority or scope) also need his YES; uncertain counts as semantic.
 - **Nothing waits for the owner.** Every change runs as one Temporal workflow with an evidence ledger. A candidate
   waits in `AWAITING_PROMOTION` (and missing evidence in `WAITING_FOR_EVIDENCE`) inside that workflow without
@@ -93,8 +96,10 @@ build pipeline, for Category A and B, with exact-artifact promotion for guarded 
   sends messages or e-mails to outside parties, posts real accounting entries, proposes or makes payments, or files
   anything does (messages to the owner's own team are not guarded).
   Each process first runs in dry-run mode against real records; the owner sees that output once and switches it on.
-- Repository categories, credentials, and any new cloud service that would receive the owner's documents, except a
-  provider covered by the settled Gartner-Leader automatic-approval rule.
+- Repository categories, credentials, and any new cloud service that would receive the owner's documents. Under the
+  owner's direct 06-12-2026 decision, reaffirmed 22-12-2026, a Gartner cloud-platform Leader needs no separate
+  per-service YES only after its report edition and approval are recorded in `APPROVED_CLOUD_SERVICES.md`; until that
+  register entry exists, it remains off like every other unlisted provider.
 - A new tool or repository a bot proposes may be built in trial mode (local, read-only, real-data dry runs, no outside
   service), added to the register marked "trial", and the owner told the same day; putting it live needs his YES. A
   tool the owner himself asked for is already approved. If the classification is uncertain, it waits.
@@ -149,10 +154,12 @@ The owner reviews afterwards from the pull requests and changelogs, and may reve
   approval explicitly includes that compatibility change.
 - **No licence policy (owner, 06-12-2026):** a package or program is not rejected because of its licence. Normal
   security, provenance, compatibility and deployment gates still apply.
-- **Cloud services:** the owner's documents may go only to providers in `APPROVED_CLOUD_SERVICES.md` in the private
-  tool-standards repository. A provider named a Leader in the latest Gartner Magic Quadrant for cloud platforms is
-  approved automatically under the owner's recorded 06-12-2026 rule (reaffirmed 22-12-2026). Any other new outside
-  service stays off until Samvit promotes it with YES. Use only an account/plan where the owner's data is not used for training.
+- **Cloud services:** the owner's documents may go only to providers recorded in `APPROVED_CLOUD_SERVICES.md` in
+  the private tool-standards repository. The owner's direct decision of 06-12-2026, reaffirmed 22-12-2026, permits a
+  provider named a Leader in the latest Gartner Magic Quadrant for cloud platforms to be added without a separate
+  per-service YES, but the report edition and approval must first be recorded in that register. Every other new
+  outside service stays off until Samvit promotes it with YES. Use only an account/plan where the owner's data is not
+  used for training.
 - **Only the content of a document counts**, never its file or folder name.
 
 ## New tools
