@@ -46,6 +46,33 @@ that standard wins. In short:
   blocking anything; a change closes only as released or closed with a written reason.
 - The owner gets one plain summary at 7 pm, can say "freeze" at any time, and can reverse any change later.
 
+### Tool Factory v1.1 additions (owner's decisions, 22-12-2026; issue #8)
+
+**1. Search before building (reuse before custom code), a hard rule.** Before any new tool, helper or coding job:
+- search GitHub and the package registries (PyPI, npm) for a proven, maintained open-source tool or library that
+  already does the standard plumbing (bridges, schedulers, sync, PDF and Excel readers, scanners, dashboards and so on);
+- adopt it when it passes the licence, provenance, security and compatibility gates ("New packages" under "Rules for
+  every bot" still applies), instead of rewriting it;
+- write only thin custom glue for the owner's own business rules, portal quirks and accounting workflows;
+- record the check in the pull request or brief, under **Reuse vs build**: what was searched, what was adopted, or why
+  custom glue was needed. A pull request without that note is not ready for review. A docs-only change says "n/a".
+
+**2. Who merges a mixed pull request.** When more than one AI has committed to the same pull request (for example
+Claude built it and Codex pushed fixes), the merge may be done by either of:
+- the plain-code auto-merger (the build pipeline), or
+- the AI that did **not** author the latest commit on the pull request,
+
+and only once that **exact latest commit** has passed an independent review and every required check (full tests,
+client-data check, and the read-only real-data dry-run record where C6 requires one). Each engine's commits must have
+been reviewed by an engine other than the one that wrote them. The AI that wrote the latest commit never merges it.
+A head that moves after the review is reviewed again. This does not loosen anything else in this file: a guarded
+change still waits for promotion, and "A bot never merges a change that only it has looked at" still holds.
+
+**3. Default build and review split.** By default Claude builds, Codex reviews, and Cursor is the backup reviewer
+(used when Codex is unavailable, out of limits, or itself wrote the commit under review). The builder never reviews
+its own work. The build pipeline or Tools Bot may assign differently for a given change, for example by time of day
+or engine limits.
+
 Loop steps 3 and 4 below (owner approval and assignment) no longer apply. The build-stage section below is the
 **manual practice until the prerequisites in section 12 of the standard are built**: until then, a bot may merge by
 hand only on the evidence it describes, and no gate is ever bypassed. When the build pipeline becomes the single merge
@@ -84,7 +111,8 @@ build pipeline, for Category A and B, with exact-artifact promotion for guarded 
   repository that has not opted in. The builder bot may merge once a reviewer from a different model family has posted
   an approval on the pull request whose first line names the full head commit, and the builder has run the full tests
   and the client-data check on that same commit and says so in the pull request. A Category A pull request that the
-  pipeline handed over is merged this way, by the bot instead of the owner. This is the owner's decision of
+  pipeline handed over is merged this way, by the bot instead of the owner. When more than one AI has committed, the
+  mixed pull request rule in the Tool Factory v1.1 additions above decides who may merge. This is the owner's decision of
   18-12-2026 for the build stage; before it, a Category A merge waited for the owner.
 
 **Still the owner's decision, build stage or not:**
