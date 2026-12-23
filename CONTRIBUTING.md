@@ -182,3 +182,18 @@ Before creating a new repository, check the private tool register for a similar 
 through the code change flow instead. A new tool the owner asked for is built straight away. A new tool a bot proposes
 is built in trial mode (local, read-only, real-data dry runs, no outside service called), added to the register marked
 "trial", and the owner is told the same day; it goes live only on his YES. Set it up with the standard starter files.
+
+## GitHub code structure (completed 23-12-2026)
+
+The code move into the new GitHub structure is complete. Before building or changing any tool, use this layout.
+- Rules: samvitdurga/.github and samvitdurga/tool-standards hold the shared rules, REGISTRY.md, templates and docs/tools-bot/.
+- Platform: samvitdurga/automation-platform holds shared platform code, Temporal jobs and the routine catalog.
+- Shared tools: one repository per reusable tool (doc-reader, gst-reco, whatsapp-bridge, portal-access-tool and the others listed in REGISTRY.md).
+- Companies: one private repository per company. samvitdurga/srcidpl is SRC, including fleet at areas/fleet-machinery/fleet-tool. samvitdurga/pppl, samvitdurga/suraj-neo, samvitdurga/elixir and samvitdurga/personal-books are the other company repositories.
+- Inside a company repository the layout is areas/<area>/<tool>.
+- Old copies stay on disk and runnable. Do not delete them. See OLD_COPIES.md in tool-standards.
+- chief and aranyani are archived. Samvit scrapped that work on 23-12-2026.
+- The full layout is tool-standards docs/standards/REPO_STRUCTURE_STANDARD_v1.md.
+
+## Tool and design suggestions (23-12-2026)
+In every chat, at each turn wherever it is useful, make tool suggestions and design suggestions. Say what should be improved and why. Collect every such suggestion in one place: tool-standards docs/tools-bot/IMPROVEMENTS_LOG_v1.md. Also note them in the pull request. Do not force a suggestion when there is nothing useful to add.
