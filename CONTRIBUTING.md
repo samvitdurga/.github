@@ -194,3 +194,6 @@ The code move into the new GitHub structure is complete. Before building or chan
 - Old copies stay on disk and runnable. Do not delete them. See OLD_COPIES.md in tool-standards.
 - chief and aranyani are archived. Samvit scrapped that work on 23-12-2026.
 - The full layout is tool-standards docs/standards/REPO_STRUCTURE_STANDARD_v1.md.
+
+## Tool and design suggestions (23-12-2026)
+In every chat, at each turn wherever it is useful, make tool suggestions and design suggestions. Say what should be improved and why. Record those suggestions in the pull request and in IMPROVEMENTS_LOG. Do not force a suggestion when there is nothing useful to add.
