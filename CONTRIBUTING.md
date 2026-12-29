@@ -196,4 +196,22 @@ The code move into the new GitHub structure is complete. Before building or chan
 - The full layout is tool-standards docs/standards/REPO_STRUCTURE_STANDARD_v1.md.
 
 ## Tool and design suggestions (23-12-2026)
-In every chat, at each turn wherever it is useful, make tool suggestions and design suggestions. Say what should be improved and why. Collect every such suggestion in one place: tool-standards docs/tools-bot/IMPROVEMENTS_LOG_v1.md. Also note them in the pull request. Do not force a suggestion when there is nothing useful to add.
+In every chat, at each turn wherever it is useful, make tool suggestions and design suggestions. Say what should be improved and why. Record each one as a GitHub issue (see below); once the one-time import has run, IMPROVEMENTS_LOG_v1.md is rebuilt from the issues. Also note them in the pull request. Do not force a suggestion when there is nothing useful to add.
+
+## Self-improving flow: one issue per suggestion, failure or learning (29-12-2026)
+Samvit, 29-12-2026: "all the bots and sessions that are using the tools should make suggestions etc and we have to
+document those." Full rules: tool-standards `docs/processes/Self_Improving_Suggestions_v2_2026-12-29.md`.
+- **One GitHub issue per item**, with the *Suggestion, failure or learning* form, or from a shell
+  `python -m factory.suggestion_review note --kind <tool|design|failure|design-learning> --about <tool> --by <engine> --what "..." --apply`
+  (automation-platform). File it in the repository it is about; a company matter in the company repository; design
+  and cross-tool matters, and every **design learning** (how to design or think, true beyond one tool), in
+  `tool-standards`. A repeat is counted on the first issue, not filed again.
+- **When:** every failure or manual step you hit; the end of every substantive session (what you learned, even if
+  nothing failed); whenever a person corrects you; whenever a better way of designing or thinking shows up.
+- **Bots without GitHub** send one line to the request workflow:
+  `DOCS-NOTE | DD-MM-YYYY | FAILURE/IMPROVE/DECISION/RULE/LEARNING | <tool or area> | <what> | cause: ... | fix: ... | status: ...`.
+- Claude's daily review (06:30 IST) merges duplicates and counts repeats; the 07:00 brief lists any engine that
+  changed code, data or rules the day before without leaving a note; Samvit gets a weekly list of the items that
+  would change business behaviour. Nothing is closed except by a merged fix, as a duplicate, or by Samvit.
+- `SUGGESTIONS.md`, `TOOL_SUGGESTIONS.md`, `IMPROVEMENTS_LOG_v1.md` and `FAILURES_LOG_v1.md` are generated from the
+  issues once the import has run; do not edit them by hand after that.

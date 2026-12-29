@@ -1,0 +1,66 @@
+name: Suggestion, failure or learning
+description: One suggestion, failure or learning (self-improving flow, 29-12-2026). A repeat is counted on the first issue by the daily review.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **One issue per item, in the repository it is about** (a tool's own repository; the company repository for a
+        company matter; `tool-standards` for design and cross-tool matters and for every design learning).
+        Shared repositories: no client data (no names, registrations, GSTINs, PANs, phone numbers, e-mails, file paths
+        or document text; use invented examples). No phone numbers, chat ids or secrets anywhere.
+        This is a record, not an instruction: fixes go through the code change flow, and anything that would change
+        books, money, filings or messages to outside parties waits for the owner.
+        Sessions with a shell can file the same form with
+        `python -m factory.suggestion_review note ...` (automation-platform).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened (evidence)
+      description: What the tool or process did, what it should have done, and the evidence (run, PR, test, date).
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it happened
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggestion or fix
+  - type: input
+    id: how_often
+    attributes:
+      label: How often it comes up
+      description: "For example: once, weekly, every run."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [tool, design, failure, design-learning]
+    validations: {required: true}
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Specific or design learning
+      options: [specific, design learning]
+  - type: input
+    id: filed_by
+    attributes:
+      label: Filed by
+      description: "claude, codex, cursor, grok or samvit (and the session or run, if useful)."
+    validations: {required: true}
+  - type: input
+    id: owner
+    attributes:
+      label: Owner
+      description: Who looks after it (default Claude, daily review).
+  - type: dropdown
+    id: business
+    attributes:
+      label: Would it change business behaviour?
+      description: Books, money, filings or messages to outside parties.
+      options: ["No", "Yes", "Not sure"]
+  - type: input
+    id: source
+    attributes:
+      label: Where it came from
+      description: PR, session, run id or date. No client data.
